@@ -30,7 +30,8 @@ def get_recentered(
     elif boundary == "zero":
         shifted[{dim: boundary_idx}] = 0
 
-    return 0.5 * (da + shifted)
+    rv: xr.DataArray = 0.5 * (da + shifted)
+    return rv
 
 
 def _rename_var(ds: xr.Dataset, old_name: str, new_name: str) -> None:
